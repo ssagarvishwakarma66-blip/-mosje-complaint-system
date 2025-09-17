@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoSJE Register</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            background: linear-gradient(135deg, #f0f0f5 0%, #e6e6f0 100%);
+            overflow: hidden;
+        }
+
+        .left-section {
+            width: 50%;
+            background: linear-gradient(135deg, #f0f0f5 0%, #e6e6f0 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .right-section {
+            width: 50%;
+            background: linear-gradient(135deg, #f0f0f5 0%, #e6e6f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+        }
+
+        /* National Emblem - Top Left */
+        .emblem-header {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            z-index: 10;
+        }
+
+        .emblem-header img {
+            width: 85px;
+            height: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        /* Clean India Card */
+        .clean-india-card {
+            background: linear-gradient(135deg, #8a7bd8 0%, #9b8ce6 50%, #a699ea 100%);
+            border-radius: 35px;
+            width: 320px;
+            height: 420px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(138, 123, 216, 0.25), 
+                        0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-20px);
+        }
+
+        .clean-text {
+            font-size: 55px;
+            font-weight: 200;
+            letter-spacing: 12px;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .india-text {
+            font-size: 65px;
+            font-weight: 800;
+            letter-spacing: 8px;
+            color: #1a1a1a;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* MoSJE Text - Bottom Left */
+        .mosje-bottom {
+            position: absolute;
+            bottom: 45px;
+            left: 45px;
+        }
+
+        .mosje-bottom .mosje-title {
+            font-size: 52px;
+            color: #b8b5d1;
+            font-weight: 200;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .mosje-bottom .ministry-text {
+            font-size: 15px;
+            color: #9c99b8;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        /* Registration Form */
+        .register-form {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 45px 40px;
+            border-radius: 25px;
+            width: 420px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1), 
+                        0 10px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 19px;
+            color: #2c2c2c;
+            margin-bottom: 35px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #4a4a4a;
+            margin-bottom: 10px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 22px;
+            border: 2px solid #e0e0e8;
+            border-radius: 30px;
+            font-size: 14px;
+            outline: none;
+            background: rgba(249, 249, 253, 0.8);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            border-color: #8a7bd8;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 0 3px rgba(138, 123, 216, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #aaa;
+        }
+
+        .register-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #8a7bd8 0%, #9b8ce6 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 25px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(138, 123, 216, 0.3);
+        }
+
+        .register-button:hover {
+            background: linear-gradient(135deg, #7a6bd4 0%, #8b7ce0 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(138, 123, 216, 0.4);
+        }
+
+        .register-button:active {
+            transform: translateY(0);
+        }
+
+        .register-button:disabled {
+            background: #ccc;
+            transform: none;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #6a6a6a;
+            letter-spacing: 0.2px;
+        }
+
+        .login-link a {
+            color: #8a7bd8;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #7a6bd4;
+            text-decoration: underline;
+        }
+
+        /* Messages */
+        .message {
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .loading {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        /* Subtle animations */
+        .clean-india-card {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(-20px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .register-form {
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- National Emblem -->
+    <div class="emblem-header">
+        <img src="emblem.png" alt="National Emblem of India">
+    </div>
+
+    <div class="left-section">
+        <!-- Clean India Card -->
+        <div class="clean-india-card">
+            <div class="clean-text">CLEAN</div>
+            <div class="india-text">INDIA</div>
+        </div>
+
+        <!-- MoSJE Text at Bottom -->
+        <div class="mosje-bottom">
+            <div class="mosje-title">MoSJE</div>
+            <div class="ministry-text">Ministry of Social Justice & Empowerment</div>
+        </div>
+    </div>
+
+    <div class="right-section">
+        <div class="register-form">
+            <div class="form-title">Please Fill out form to Register!</div>
+            
+            <div class="message" id="registerMessage"></div>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Full name:</label>
+                    <input type="text" id="fullname" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="email" placeholder="Enter your email address" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="password" placeholder="Create a strong password" required minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label>Confirm Password:</label>
+                    <input type="password" id="confirm-password" placeholder="Confirm your password" required>
+                </div>
+                
+                <button type="submit" class="register-button" id="registerBtn">Register</button>
+            </form>
+            
+            <div class="login-link">
+                Yes i have an account? <a href="newlogin.html">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Show messages
+        function showMessage(message, type) {
+            const messageEl = document.getElementById('registerMessage');
+            messageEl.textContent = message;
+            messageEl.className = `message ${type}`;
+            messageEl.style.display = 'block';
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                messageEl.style.display = 'none';
+            }, 5000);
+        }
+
+        // Register Form Handler
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const registerBtn = document.getElementById('registerBtn');
+            
+            // Client-side validation
+            if (password !== confirmPassword) {
+                showMessage('Passwords do not match!', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage('Password must be at least 6 characters long!', 'error');
+                return;
+            }
+            
+            // Show loading
+            registerBtn.disabled = true;
+            registerBtn.textContent = 'Creating Account...';
+            showMessage('Creating your account...', 'loading');
+            
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        fullname,
+                        email,
+                        password
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Registration successful
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    showMessage('Registration successful! Redirecting to dashboard...', 'success');
+                    
+                    // Redirect to dashboard after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 2000);
+                } else {
+                    showMessage(data.message || 'Registration failed', 'error');
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                showMessage('Network error. Please check your connection and try again.', 'error');
+            } finally {
+                // Reset button
+                registerBtn.disabled = false;
+                registerBtn.textContent = 'Register';
+            }
+        });
+
+        // Check if user is already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const token = localStorage.getItem('token');
+            
+            if (token) {
+                // Verify token is still valid
+                fetch('/api/complaints/stats', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        window.location.href = '/dashboard';
+                    } else {
+                        // Token invalid, remove it
+                        localStorage.removeItem('token');
+                        localStorage.removeItem('user');
+                    }
+                })
+                .catch(error => {
+                    console.log('Token verification failed');
+                });
+            }
+        });
+
+        // Password strength indicator
+        document.getElementById('password').addEventListener('input', function(e) {
+            const password = e.target.value;
+            const button = document.getElementById('registerBtn');
+            
+            if (password.length < 6) {
+                button.style.background = '#ff6b6b';
+                button.textContent = 'Password too short';
+                setTimeout(() => {
+                    if (button.textContent === 'Password too short') {
+                        button.style.background = '';
+                        button.textContent = 'Register';
+                    }
+                }, 2000);
+            }
+        });
+
+        // Confirm password validation
+        document.getElementById('confirm-password').addEventListener('input', function(e) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = e.target.value;
+            
+            if (confirmPassword && password !== confirmPassword) {
+                e.target.style.borderColor = '#ff6b6b';
+            } else {
+                e.target.style.borderColor = '#e0e0e8';
+            }
+        });
+    </script>
+</body>
+</html>
